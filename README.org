@@ -30,18 +30,18 @@ This section is auto-generated. Run =bb readme:packages= to refresh it.
 ** app-editors
 | Name   | Version(s) | Description                              |
 |--------+------------+------------------------------------------|
-| cursor | 3.29.9     | Cursor App - AI-first coding environment |
+| cursor | 3.36.4     | Cursor App - AI-first coding environment |
 
 ** app-text
 | Name        | Version(s) | Description                  |
 |-------------+------------+------------------------------|
-| calibre-bin | 9.18.0     | Ebook management application |
+| calibre-bin | 9.21.0     | Ebook management application |
 
 ** dev-chicken
 | Name          | Version(s) | Description                                          |
 |---------------+------------+------------------------------------------------------|
 | brev-separate | 1.100      | Hodge podge of macros and combinators                |
-| fmt           | 0.8.14     | Combinator Formatting                                |
+| fmt           | 0.8.15     | Combinator Formatting                                |
 | getopt-long   | 4.1        | Command line option parsing                          |
 | iset          | 2.3.1      | Integer sets                                         |
 | matchable     | 1.2        | Hygienic MATCH replacement                           |
@@ -49,8 +49,8 @@ This section is auto-generated. Run =bb readme:packages= to refresh it.
 | regex         | 2.1        | Compatibility library for old regular expression API |
 | srfi1         | 0.5.1      | SRFI-1 list library                                  |
 | srfi13        | 0.3.8      | SRFI-13 string library                               |
-| srfi14        | 0.2.5      | SRFI-14 character-sets library                       |
-| srfi69        | 0.5.3      | SRFI-69 hash-table library                           |
+| srfi14        | 0.3        | SRFI-14 character-sets library                       |
+| srfi69        | 0.6.2      | SRFI-69 hash-table library                           |
 | test          | 1.3        | Yet another testing utility                          |
 | utf8          | 3.7.0      | Unicode support                                      |
 
@@ -79,7 +79,7 @@ This section is auto-generated. Run =bb readme:packages= to refresh it.
 ** dev-util
 | Name       | Version(s) | Description                        |
 |------------+------------+------------------------------------|
-| emscripten | 7.0.0      | Compile C and C++ into WebAssembly |
+| emscripten | 7.0.5      | Compile C and C++ into WebAssembly |
 
 ** games-arcade
 | Name    | Version(s) | Description                  |
@@ -89,13 +89,13 @@ This section is auto-generated. Run =bb readme:packages= to refresh it.
 ** games-util
 | Name                  | Version(s)  | Description                                                    |
 |-----------------------+-------------+----------------------------------------------------------------|
-| open-steam-controller | 1.2.0, 9999 | Tray application for the Steam Controller (2026) without Steam |
+| open-steam-controller | 1.4.0, 9999 | Tray application for the Steam Controller (2026) without Steam |
 
 ** media-gfx
 | Name             | Version(s) | Description                                                            |
 |------------------+------------+------------------------------------------------------------------------|
-| bambu-studio-bin | 2.9.1.70   | Bambu Lab slicer for 3D printers                                       |
-| krita-bin        | 6.0.4.1    | Free digital painting application. Digital Painting, Creative Freedom! |
+| bambu-studio-bin | 2.9.2.65   | Bambu Lab slicer for 3D printers                                       |
+| krita-bin        | 6.0.5      | Free digital painting application. Digital Painting, Creative Freedom! |
 
 ** media-video
 | Name         | Version(s) | Description                                                           |
@@ -105,12 +105,12 @@ This section is auto-generated. Run =bb readme:packages= to refresh it.
 ** net-misc
 | Name           | Version(s) | Description                                                         |
 |----------------+------------+---------------------------------------------------------------------|
-| synology-drive | 4.0.4      | Client for the Synology Drive Server for syncing and sharing files. |
+| synology-drive | 4.2.1      | Client for the Synology Drive Server for syncing and sharing files. |
 
 ** sci-libs
 | Name | Version(s) | Description               |
 |------+------------+---------------------------|
-| vtk  | 9.6.2-r1   | The Visualization Toolkit |
+| vtk  | 9.7.3      | The Visualization Toolkit |
 
 ** sys-apps
 | Name     | Version(s)    | Description                                               |

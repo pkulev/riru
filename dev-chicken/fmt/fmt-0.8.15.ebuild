@@ -17,6 +17,7 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	dev-chicken/srfi1
 	dev-chicken/srfi13
+	dev-chicken/srfi14
 	dev-chicken/srfi69
 "
 DEPEND="${RDEPEND}"

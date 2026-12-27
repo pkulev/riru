@@ -14,7 +14,7 @@ HOMEPAGE="https://emscripten.org/"
 # https://github.com/emscripten-core/emsdk/blob/main/emscripten-releases-tags.json
 # This release expects LLVM 24. Gentoo has no such slot, and the 2017
 # dev-util/emscripten ebuilds (fastcomp) cannot drive this toolchain.
-RELEASES_HASH="6afbd83493d647051772d491124187d4e9a0cda9"
+RELEASES_HASH="0c579737e35d4ae5609d3984dbda51ac113f7dff"
 SRC_URI="https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/${RELEASES_HASH}/wasm-binaries.tar.xz -> ${P}-wasm-binaries.tar.xz"
 S="${WORKDIR}/install"
 

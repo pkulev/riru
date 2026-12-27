@@ -7,6 +7,10 @@ EAPI=8
 
 CRATES=""
 
+declare -A GIT_CRATES=(
+	[evdev]='https://github.com/emberian/evdev;f90916dbecaf46efd54df27ac19d839d2c499dff;evdev-%commit%'
+)
+
 inherit cargo desktop linux-info udev xdg
 
 DESCRIPTION="Tray application for the Steam Controller (2026) without Steam"
@@ -14,6 +18,7 @@ HOMEPAGE="https://github.com/LennardKittner/OpenSteamController"
 SRC_URI="
 	https://github.com/LennardKittner/OpenSteamController/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.tar.gz
+	${CARGO_CRATE_URIS}
 "
 if [[ ${PKGBUMPING} != ${PVR} ]]; then
 	SRC_URI+="
@@ -29,7 +34,7 @@ LICENSE="MIT"
 # Dependent crate licenses
 LICENSE+="
 	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD ISC MIT MPL-2.0
-	UoI-NCSA Unicode-3.0 Unlicense WTFPL-2 ZLIB
+	UoI-NCSA Unicode-3.0 Unlicense ZLIB
 "
 SLOT="0"
 KEYWORDS="~amd64"

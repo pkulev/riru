@@ -32,14 +32,6 @@ if [[ ${PV} = *9999* ]] ; then
 else
 	SRC_URI="
 		https://www.vtk.org/files/release/${MY_PV}/VTK-${PV}.tar.gz
-		cuda? ( vtkm? (
-			https://github.com/Viskores/viskores/commit/92cbfd81199208f79d1644469c1514fe91ba0e2e.patch
-				-> ${PN}-9.6.2-viscores-PR290.patch
-			https://github.com/Viskores/viskores/commit/0bb528866ae2263a7f37aee23b63f275d4bcaf40.patch
-				-> ${PN}-9.6.2-viscores-PR314.patch
-			https://github.com/Viskores/viskores/commit/7ca23d4e594864b816b3335ddf0c741e0988d84e.patch
-				-> ${PN}-9.6.2-viscores-PR336.patch
-		) )
 		doc? (
 			https://www.vtk.org/files/release/${MY_PV}/vtkDocHtml-${PV}.tar.gz
 		)
@@ -47,19 +39,11 @@ else
 			https://www.vtk.org/files/release/${MY_PV}/VTKLargeData-${PV}.tar.gz
 			https://www.vtk.org/files/release/${MY_PV}/VTKLargeDataFiles-${PV}.tar.gz
 		)
-		gdal? (
-			https://gitlab.kitware.com/vtk/vtk/-/commit/2395603fdddc40c29efc64c632ae98225ca2a58e.patch
-				-> ${PN}-9.6.2-PR13291.patch
-		)
 		test? (
 			https://www.vtk.org/files/release/${MY_PV}/VTKData-${PV}.tar.gz
 			https://www.vtk.org/files/release/${MY_PV}/VTKDataFiles-${PV}.tar.gz
 			https://www.vtk.org/files/release/${MY_PV}/VTKLargeData-${PV}.tar.gz
 			https://www.vtk.org/files/release/${MY_PV}/VTKLargeDataFiles-${PV}.tar.gz
-			python? (
-				https://gitlab.kitware.com/vtk/vtk/-/commit/8f1eef77be1accab6c536f53a03439b0d732eb84.patch
-				-> ${PN}-9.6.2-PR13147.patch
-			)
 		)
 	"
 	S="${WORKDIR}/VTK-${PV}"
@@ -209,12 +193,6 @@ PATCHES=(
 	"${FILESDIR}/${PN}-9.4.2-pegtl-3.x.patch"
 	"${FILESDIR}/${PN}-9.5.2-gcc17-include-string.patch"
 
-	# bug 985716: libfmt-12.2 stopped exporting fmt::format from fmt/core.h
-	"${FILESDIR}/${PN}-9.6.2-libfmt-12.2.patch"
-
-	# "${DISTDIR}/${PN}-9.6.2-viscores-PR290.patch"
-	# "${DISTDIR}/${PN}-9.6.2-viscores-PR314.patch"
-	# "${DISTDIR}/${PN}-9.6.2-viscores-PR336.patch"
 	# "${FILESDIR}/${PN}-9.6.2-cccl-3.0.patch"
 )
 
@@ -434,20 +412,7 @@ src_prepare() {
 	fi
 
 	if use cuda && use vtkm; then
-		pushd ThirdParty/viskores/vtkviskores/viskores >/dev/null || die
-		eapply "${DISTDIR}/${PN}-9.6.2-viscores-PR290.patch"
-		eapply "${DISTDIR}/${PN}-9.6.2-viscores-PR314.patch"
-		eapply "${DISTDIR}/${PN}-9.6.2-viscores-PR336.patch"
-		popd >/dev/null || die
 		eapply "${FILESDIR}/${PN}-9.6.2-cccl-3.0.patch"
-	fi
-
-	if use gdal; then
-		eapply "${DISTDIR}/${PN}-9.6.2-PR13291.patch"
-	fi
-
-	if use python && use test; then
-		eapply "${DISTDIR}/${PN}-9.6.2-PR13147.patch"
 	fi
 
 	cmake_src_prepare
